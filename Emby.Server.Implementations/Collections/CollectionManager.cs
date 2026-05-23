@@ -134,6 +134,9 @@ namespace Emby.Server.Implementations.Collections
         {
             var name = options.Name;
 
+            // TODO delete this line and allow GrantAcessToAllItems set from frontend
+            options.GrantAcessToAllItems = true;
+
             // Need to use the [boxset] suffix
             // If internet metadata is not found, or if xml saving is off there will be no collection.xml
             // This could cause it to get re-resolved as a plain folder
@@ -159,6 +162,7 @@ namespace Emby.Server.Implementations.Collections
                     Path = path,
                     IsLocked = options.IsLocked,
                     ProviderIds = options.ProviderIds,
+                    GrantAcessToAllItems = options.GrantAcessToAllItems,
                     DateCreated = info.CreationTimeUtc,
                     DateModified = info.LastWriteTimeUtc
                 };

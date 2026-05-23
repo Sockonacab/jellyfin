@@ -69,6 +69,8 @@ namespace MediaBrowser.Controller.Entities.Movies
 
         public Guid[] LibraryFolderIds { get; set; }
 
+        public bool GrantAcessToAllItems { get; set; }
+
         protected override bool GetBlockUnratedValue(User user)
         {
             return user.GetPreferenceValues<UnratedItem>(PreferenceKind.BlockUnratedItems).Contains(UnratedItem.Movie);
@@ -176,7 +178,7 @@ namespace MediaBrowser.Controller.Entities.Movies
                 return true;
             }
 
-            if (!userLibraryFolderIds.Any(i => libraryFolderIds.Contains(i)))
+            if (!this.GrantAcessToAllItems && !userLibraryFolderIds.Any(i => libraryFolderIds.Contains(i)))
             {
                 return false;
             }
