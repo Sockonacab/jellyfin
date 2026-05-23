@@ -69,6 +69,8 @@ namespace MediaBrowser.Controller.Entities.Movies
 
         public Guid[] LibraryFolderIds { get; set; }
 
+        // TODO replace that bool with a user list
+        // So every user tagged from the library acess tab can see and browse that collection
         public bool GrantAcessToAllItems { get; set; }
 
         protected override bool GetBlockUnratedValue(User user)
